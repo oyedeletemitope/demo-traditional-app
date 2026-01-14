@@ -1,66 +1,63 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import './globals.css';
+import { getTimestamp } from '@/lib/demo-data';
+import ProductGrid from '@/components/product-grid';              // 2 seconds
+import Recommendations from '@/components/recommendations';       // 3 seconds
+import Orders from '@/components/orders';                         // 2 seconds
 
-export default function Home() {
+// Force dynamic rendering - nothing is cached
+export const dynamic = 'force-dynamic';
+
+export default function TraditionalApp() {
+  const timestamp = getTimestamp();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <div className="container" style={{ padding: '2rem 1rem' }}>
+        {/* Header Banner */}
+        <div style={{ 
+          marginBottom: '2rem', 
+          padding: '1.5rem', 
+          background: '#7f1d1d', 
+          borderRadius: '12px', 
+          border: '2px solid #dc2626' 
+        }}>
+          <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
+            Ecommerce App
+          </h1>
+          <p style={{ fontSize: '1rem', color: '#fca5a5', marginBottom: '0.5rem' }}>
+            This app loads ALL data before rendering anything. Watch the timer in the top-right!
+          </p>
+          <p style={{ fontSize: '0.875rem', color: '#999', fontFamily: 'monospace' }}>
+            Rendered at: {timestamp}
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Products Section */}
+        <ProductGrid />
+
+        {/* Recommendations Section */}
+        <Recommendations userId="user-123" />
+
+        {/* Recent Orders Section */}
+        <Orders userId="user-123" />
+
+        {/* Footer Message */}
+        <div style={{ 
+          padding: '2rem', 
+          background: '#1a1a1a', 
+          borderRadius: '12px', 
+          border: '1px solid #2a2a2a', 
+          textAlign: 'center' 
+        }}>
+          <h3 style={{ fontSize: '1.25rem', marginBottom: '1rem', color: '#dc2626' }}>
+            ⚠️ Problem: Poor User Experience
+          </h3>
+          <p style={{ color: '#888', maxWidth: '600px', margin: '0 auto' }}>
+            The user saw a blank screen for several seconds. All sections loaded together, 
+            even though the product catalog could have been cached and shown immediately.
+          </p>
         </div>
-      </main>
-    </div>
+      </div>
+    </>
   );
 }
